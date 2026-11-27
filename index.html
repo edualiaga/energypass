@@ -70,13 +70,13 @@ p{margin:0}
 .tagline{font-family:var(--f-mono);font-size:.78rem;color:var(--night-ink);background:rgba(15,15,14,.7);padding:6px 12px;border-radius:999px}
 .step{position:absolute;opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
 .step.on{opacity:1;transform:none}
-.datum{display:grid;gap:8px;max-width:min(460px,88vw);pointer-events:auto;justify-items:start}
+.datum{display:grid;gap:4px;max-width:min(230px,44vw);pointer-events:auto;justify-items:start}
 .datum.r{justify-items:end;text-align:right}
-.datum .n{display:inline-block;background:var(--night);padding:.06em .16em .1em;border-radius:10px;font-size:clamp(3rem,8vw,6.4rem);font-weight:900;line-height:.95;letter-spacing:-.04em;color:var(--volt);font-variant-numeric:tabular-nums;transition:text-shadow .2s,transform .2s}
+.datum .n{display:inline-block;background:var(--night);padding:.06em .16em .1em;border-radius:5px;font-size:clamp(1.5rem,4vw,3.2rem);font-weight:900;line-height:.95;letter-spacing:-.04em;color:var(--volt);font-variant-numeric:tabular-nums;transition:text-shadow .2s,transform .2s}
 .datum .n:hover{text-shadow:0 0 28px rgba(255,194,26,.75);transform:scale(1.03)}
-.datum p,.datum .src{background:rgba(15,15,14,.86);color:var(--night-ink);padding:8px 12px;border-radius:10px}
-.datum p{font-size:var(--s-3)}
-.datum .src{padding:4px 10px;color:var(--night-mute);opacity:1}
+.datum p,.datum .src{background:rgba(15,15,14,.86);color:var(--night-ink);padding:4px 6px;border-radius:5px}
+.datum p{font-size:clamp(.55rem,.85vw,.675rem)}
+.datum .src{padding:2px 5px;font-size:.5rem;color:var(--night-mute);opacity:1}
 .ask{left:50%;top:50%;transform:translate(-50%,-40%);width:min(900px,90vw);text-align:center;display:grid;gap:18px;justify-items:center;padding:clamp(22px,4vw,44px);border-radius:26px;background:rgba(15,15,14,.88);color:var(--night-ink);backdrop-filter:blur(4px)}
 .ask.on{transform:translate(-50%,-50%)}
 .ask h3{font-size:var(--s-2);font-weight:800}
@@ -413,7 +413,7 @@ figure.cap.in .cap-bar span{width:var(--w)}
 .pv-bar span{position:absolute;top:-3px;width:2px;height:10px;background:rgba(255,255,255,.6)}
 .pv-start{position:absolute;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4;display:none;align-items:center;gap:12px;font:inherit;font-weight:700;font-size:1.05rem;border:0;border-radius:999px;padding:16px 26px;background:var(--volt);color:var(--ink);cursor:pointer}
 .pv-start.show{display:inline-flex}
-@media (max-width:760px){.pv-step.datum .n{font-size:2.6rem}.pv-step.datum p{font-size:.95rem}.pv-step.datum.r{bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + 70px)}.pv-step.datum:not(.r){bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}.pv-start{bottom:auto;top:50%;transform:translate(-50%,-50%)}.pv-title{top:40%}}
+@media (max-width:760px){.pv-step.datum .n{font-size:1.3rem}.pv-step.datum p{font-size:.5rem}.pv-step.datum.r{bottom:auto!important;top:calc(env(safe-area-inset-top,0px) + 70px)}.pv-step.datum:not(.r){bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}.pv-start{bottom:auto;top:50%;transform:translate(-50%,-50%)}.pv-title{top:40%}}
 
 .rv{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.pending{opacity:0;transform:translateY(26px)}
@@ -450,7 +450,6 @@ figure.cap.in .cap-bar span{width:var(--w)}
 <body>
 
 
-<div class="hud" aria-hidden="true"><span class="batt"><i id="hudFill"></i></span><span id="hudPct">0%</span><span class="t" id="hudT">Abertura</span></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 
 <section class="hero" id="hero" data-t="Abertura">
@@ -667,32 +666,6 @@ figure.cap.in .cap-bar span{width:var(--w)}
   </div>
 </section>
 
-<section class="exec band ex-alt" data-t="Valuation">
-  <div class="wrap">
-    <div class="ex-head rv"><span class="ex-k">Valuation</span><h2>Três métodos, três perguntas diferentes.</h2><p class="ex-lead">Cada método mede o valor em um momento e sob uma ótica diferente. A escala é logarítmica: os métodos vivem em ordens de grandeza distintas.</p></div>
-    <div class="val rv">
-      <div class="val-axis" id="valAxis"></div>
-      <div class="val-row" data-min="37.9" data-base="120" data-max="528.5">
-        <div class="val-meta"><span class="vm-name">Múltiplos</span><b>R$ 120 mi</b><span class="vm-q">Valor de saída no ano 10</span></div>
-        <div class="val-track"><span class="vt-bar"></span><span class="vt-dot"></span><span class="vt-tip">R$ 37,9 mi – R$ 528,5 mi</span></div>
-        <p class="val-why">Receita líquida de R$ 54,2 mi no ano 10 × <b>2,2x</b> (mediana EV/Receita de Wellhub, TotalPass, Edenred e Uber, com ~10% de desconto de liquidez).</p>
-      </div>
-      <div class="val-row" data-min="0.03" data-base="1.04" data-max="1.69">
-        <div class="val-meta"><span class="vm-name">VC Method</span><b>R$ 1,04 mi</b><span class="vm-q">Post-money hoje, na visão do investidor</span></div>
-        <div class="val-track"><span class="vt-bar"></span><span class="vt-dot"></span><span class="vt-tip">R$ 0,03 mi – R$ 1,7 mi</span></div>
-        <p class="val-why">Os R$ 120 mi trazidos a valor presente a <b>50% a.a.</b> por 10 anos (÷ 57,7x = R$ 2,08 mi) e com <b>50% de diluição</b> futura.</p>
-      </div>
-      <div class="val-row" data-min="2.03" data-base="9.41" data-max="20.3">
-        <div class="val-meta"><span class="vm-name">Scorecard</span><b>R$ 9,4 mi</b><span class="vm-q">Pre-money hoje, frente ao mercado</span></div>
-        <div class="val-track"><span class="vt-bar"></span><span class="vt-dot"></span><span class="vt-tip">R$ 2,0 mi – R$ 20,3 mi</span></div>
-        <p class="val-why">Benchmark JoyCar (R$ 11,1 mi pre-money) × fator de <b>84,75%</b>: perdemos em equipe, produto e canais; ganhamos em tamanho de oportunidade.</p>
-      </div>
-      <div class="val-ref" id="valRef"><span>Nosso pedido: R$ 5,0 mi pre-money</span></div>
-    </div>
-    <p class="ex-src">Fonte: EnergyPass, Valuation (slides 2 a 6). Barras: faixa da análise de sensibilidade; ponto: caso base.</p>
-  </div>
-</section>
-
 <section class="exec band" data-t="Proposta de captação">
   <div class="wrap">
     <div class="ex-head rv"><span class="ex-k">Proposta de captação</span><h2>R$ 3,8 mi em duas etapas, cedendo de 26% a 31%.</h2></div>
@@ -713,7 +686,6 @@ figure.cap.in .cap-bar span{width:var(--w)}
         <p class="cap-note">R$ 0,5 mi + R$ 3,3 mi = <b>R$ 3,8 mi</b>, alinhado à necessidade de capital de R$ 3,82 mi. Se o investidor exigir os termos do VC Method (48%), reduzimos o ticket da pré-seed para ~R$ 165 mil e completamos com recursos não dilutivos (FAPESP, Finep).</p>
       </figure>
     </div>
-    <p class="ex-src">Fonte: EnergyPass, Valuation (slides 8 e 10).</p>
   </div>
 </section>
 
@@ -1188,19 +1160,12 @@ const M={l:46,r:14,t:26,b:30};
     tip.innerHTML=`Mês ${m}<br>Lucro líquido: <b>R$ ${fmtK(v)} mil</b><br>EBITDA: R$ ${fmtK(D.ebitda[m-1])} mil<br>Receita líquida: R$ ${fmtK(D.rl[m-1])} mil`;tip.style.left=(x(m)+bw/2)/W*100+'%';tip.style.top=Math.min(y(v),y(0))/H*100+'%';tip.style.opacity=1});
   svg.addEventListener('pointerleave',()=>{tip.style.opacity=0;bars.forEach(b=>b.style.opacity=1)});
 })();
-/* valuation em escala log */
-(function(){const lo=Math.log10(0.01),hi=Math.log10(1000),pos=v=>(Math.log10(v)-lo)/(hi-lo)*100;
-  const ax=$('#valAxis');[0.01,0.1,1,10,100,1000].forEach(v=>{const s2=document.createElement('span');s2.style.left=pos(v)+'%';s2.textContent=v<1?('R$ '+String(v).replace('.',',')+' mi'):('R$ '+v.toLocaleString('pt-BR')+' mi');ax.appendChild(s2)});
-  $$('.val-row').forEach(r=>{const mn=+r.dataset.min,b=+r.dataset.base,mx=+r.dataset.max,t=$('.val-track',r);t.style.setProperty('--l',pos(mn)+'%');t.style.setProperty('--w',(pos(mx)-pos(mn))+'%');t.style.setProperty('--b',pos(b)+'%')});
-  const place=()=>{const ref=$('#valRef'),tr=$('.val-track'),box=$('.val').getBoundingClientRect(),tb=tr.getBoundingClientRect();ref.style.left=(tb.left-box.left+tb.width*pos(5)/100)+'px';$$('#valAxis span').forEach(sp=>sp.style.setProperty('--h',(box.bottom-sp.getBoundingClientRect().bottom)+'px'))};
-  place();addEventListener('resize',place);
-})();
 /* entrada dos gráficos quando aparecem */
 const go=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;
   if(t._play)t._play();if(t.classList.contains('val-row')||t.classList.contains('cap'))t.classList.add('in');
   $$('[data-cnt]',t).forEach(n=>{if(RM)return;const to=+n.dataset.cnt,dec=+(n.dataset.dec||0),f=n.dataset.fmt,t0=performance.now();(function st(q){const k=Math.min(1,(q-t0)/1300),v=to*(1-Math.pow(1-k,3));n.textContent=f==='brl0'?brl(v):v.toFixed(dec).replace('.',',');if(k<1)requestAnimationFrame(st)})(t0)});
   go.unobserve(t)}),{threshold:.35});
-[$('#chCash'),$('#chPL'),$('.kpis'),$('#capFig'),...$$('.val-row')].forEach(n=>go.observe(n));
+[$('#chCash'),$('#chPL'),$('.kpis'),$('#capFig')].forEach(n=>go.observe(n));
 
 /* evolução do EBITDA */
 (function(){const host=$('#chEb');if(!host)return;const W=1120,H=300,{svg,tip}=frame(host,W,H);svg.setAttribute('aria-label','EBITDA mensal: negativo até o mês 27, positivo a partir do mês 28, chegando a R$ 113,5 mil no mês 36 com margem de 12,7%');
@@ -1243,8 +1208,7 @@ const end=$('#fim');new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){end
 if(RM)end.classList.add('in');
 /* ===== HUD ===== */
 const secs=$$('[data-t]'),hf=$('#hudFill'),hp=$('#hudPct'),ht=$('#hudT');
-function onScroll(){const max=document.documentElement.scrollHeight-innerHeight,p=max>0?clamp(scrollY/max):0;hf.style.setProperty('--p',(p*100).toFixed(1)+'%');hp.textContent=Math.round(p*100)+'%';
-  let cur=secs[0];for(const s of secs)if(s.getBoundingClientRect().top<innerHeight*.5)cur=s;ht.textContent=cur.dataset.t;lightLines()}
+function onScroll(){lightLines()}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
 })();
 </script>
